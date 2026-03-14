@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Task Tracker</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#e6f7ff;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+h1{
+color:black;
+}
+
+input{
+width:70%;
+padding:10px;
+border:1px solid gray;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:skyblue;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+ul{
+list-style:none;
+padding:0;
+margin-top:20px;
+}
+
+li{
+background:black;
+color:white;
+padding:10px;
+margin-top:10px;
+display:flex;
+justify-content:space-between;
+border-radius:5px;
+}
+
+.done{
+text-decoration:line-through;
+background:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Task Tracker</h1>
+
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let task=document.getElementById("taskInput").value;
+
+if(task=="") return;
+
+let li=document.createElement("li");
+
+li.innerHTML = task + 
+" <button onclick='completeTask(this)'>Done</button>";
+
+document.getElementById("taskList").appendChild(li);
+
+document.getElementById("taskInput").value="";
+}
+
+function completeTask(button){
+
+let li=button.parentElement;
+li.classList.toggle("done");
+
+}
+
+</script>
+
+</body>
+</html>
